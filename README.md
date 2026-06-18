@@ -315,13 +315,17 @@ O custo é determinístico — não sobe sozinho. Ele só muda se você adiciona
 
 O `llama-3.2-11b-vision-preview` analisa imagens de arquitetura e extrai materiais, cores, estilo e tipo de ambiente — tudo no free tier.
 
-Para ~100 imagens/dia (55 artigos × ~2 imagens cada), o volume está bem dentro dos limites gratuitos. Se um dia precisar do tier pago:
+Para ~100 imagens/dia (55 artigos × ~2 imagens cada), o volume está dentro do free tier. Referência de custo por volume:
 
-| Modelo | Preço por 1M tokens | Custo para 100 imagens/dia |
-|---|---|---|
-| `llama-3.2-11b-vision` | ~$0.18 | ~R$ 0,25/mês |
-| `llama-3.2-90b-vision` | ~$0.90 | ~R$ 1,50/mês |
+Cada imagem gera ~1.500 tokens (imagem + prompt + resposta JSON).
 
+| Volume | Tokens/mês | `llama-3.2-11b-vision` ($0,18/1M) | `llama-3.2-90b-vision` ($0,90/1M) |
+|---|---|---|---|
+| 100 imagens/dia | 4,5M | **R$ 0** (free tier) | **R$ 0** (free tier) |
+| 1.000 imagens/dia | 45M | ~R$ 45/mês | ~R$ 225/mês |
+
+> 1.000 imagens/dia exigiria muito mais fontes ou coleta de galerias inteiras — fora do escopo atual (11 fontes × ~2 imagens/artigo = ~110/dia).
+>
 > Preços do Groq mudam com frequência — confirmar em **console.groq.com/settings/billing** antes de ir para produção.
 
 > **Groq ≠ Ollama.** Groq é cloud (sem instalar nada, free tier generoso). Ollama roda localmente na máquina — útil para modo offline, mas exige hardware dedicado. O worldmonitor suporta ambos; para o MVP da Sohome, Groq é o caminho mais simples.
