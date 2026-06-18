@@ -304,10 +304,25 @@ O custo é determinístico — não sobe sozinho. Ele só muda se você adiciona
 
 **Modelos recomendados no Groq:**
 
-| Modelo | Uso | Qualidade |
+| Modelo | Uso | Qualidade | Custo |
+|---|---|---|---|
+| `llama-3.3-70b-versatile` | Análise, clusterização, THI | ótima | free tier |
+| `llama-3.1-8b-instant` | Resumos rápidos em volume | boa | free tier |
+| `llama-3.2-11b-vision-preview` | Análise visual de imagens | boa | free tier |
+| `llama-3.2-90b-vision-preview` | Análise visual mais precisa | ótima | free tier |
+
+**Groq Vision — análise de imagens:**
+
+O `llama-3.2-11b-vision-preview` analisa imagens de arquitetura e extrai materiais, cores, estilo e tipo de ambiente — tudo no free tier.
+
+Para ~100 imagens/dia (55 artigos × ~2 imagens cada), o volume está bem dentro dos limites gratuitos. Se um dia precisar do tier pago:
+
+| Modelo | Preço por 1M tokens | Custo para 100 imagens/dia |
 |---|---|---|
-| `llama-3.3-70b-versatile` | Análise, clusterização, THI | ótima |
-| `llama-3.1-8b-instant` | Resumos rápidos em volume | boa |
+| `llama-3.2-11b-vision` | ~$0.18 | ~R$ 0,25/mês |
+| `llama-3.2-90b-vision` | ~$0.90 | ~R$ 1,50/mês |
+
+> Preços do Groq mudam com frequência — confirmar em **console.groq.com/settings/billing** antes de ir para produção.
 
 > **Groq ≠ Ollama.** Groq é cloud (sem instalar nada, free tier generoso). Ollama roda localmente na máquina — útil para modo offline, mas exige hardware dedicado. O worldmonitor suporta ambos; para o MVP da Sohome, Groq é o caminho mais simples.
 
