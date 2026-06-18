@@ -201,37 +201,52 @@ mindmap
 
 ## Stack Tecnológica
 
-### Fase 1 — MVP sem código (R$ 190/mês)
+### Por que a stack do PowerPoint precisa de ajustes
+
+| Ferramenta original | Problema | Substituto recomendado |
+|---|---|---|
+| **ChatGPT Plus** (R$ 110/mês) | Interface manual — não conecta a Make nem a nenhuma automação. Para automatizar é preciso a **API**, não o Plus. | **Claude API** (haiku) ~R$ 10/mês |
+| **Make free** | Limite de 1.000 ops/mês. O projeto precisa de ~5.000–8.000 ops/mês (RSS + IA + banco). Estoura em dias. | **Make Starter** (R$ 50/mês) ou **n8n self-hosted** (grátis) |
+| **Airtable free** | Limite de 1.000 linhas. Em 3 meses de coleta (~5.000 artigos) estoura. | **Supabase free** (PostgreSQL sem limite prático) |
+| **Framer** (R$ 80/mês) | Ferramenta de design estático — não conecta a banco de dados dinamicamente. | **Softr** (conecta nativamente ao Supabase/Airtable) ou **Retool** (free) |
+
+> O worldmonitor usa `@anthropic-ai/sdk` (Claude API), Convex (banco real-time), Vercel Edge Functions e Clerk — nenhuma ferramenta no-code. Para o MVP da Sohome o no-code ainda faz sentido, mas com as ferramentas certas.
+
+---
+
+### Fase 1 — MVP no-code corrigido (~R$ 60–90/mês)
+
+| Camada | Ferramenta | Custo | Por quê |
+|---|---|---|---|
+| **Banco de dados** | Supabase (free) | R$ 0 | PostgreSQL real, sem limite de linhas, API REST nativa |
+| **Automação** | Make Starter | ~R$ 50/mês | 10.000 ops/mês — comporta o projeto com folga |
+| **IA** | Claude API `claude-haiku-4-5` | ~R$ 10/mês | API real para automação; 1.650 artigos/mês custa ~$2 |
+| **Interface** | Retool (free até 5 usuários) | R$ 0 | Dashboard dinâmico conectado ao Supabase |
+| **Notificações** | Make + Gmail / Slack | incluso | Digest semanal automático |
+
+### Fase 2 — Web App (~R$ 200–350/mês)
 
 | Camada | Ferramenta | Função |
 |---|---|---|
-| **Banco de dados** | Airtable (free) | Tendências, artigos e catálogo |
-| **Automação** | Make / Integromat (free) | Pipeline RSS → IA → Airtable |
-| **IA** | Claude API / ChatGPT Plus | Resumo, tags, clusterização |
-| **Interface** | Softr ou Framer (R$ 80/mês) | Painel visual para o time |
-| **Notificações** | Make + Gmail | Digest semanal |
-
-### Fase 2 — Web App (R$ 300–500/mês)
-
-| Camada | Ferramenta | Função |
-|---|---|---|
-| **Frontend** | Next.js + Tailwind | Dashboard interativo |
-| **Backend** | Vercel Edge Functions | API routes + processamento |
-| **Banco** | Supabase (PostgreSQL) | Escalabilidade + histórico |
-| **Automação** | n8n (self-hosted) | Pipelines avançados |
-| **Cache** | Redis (Upstash) | Performance do dashboard |
-| **IA** | Claude API (claude-sonnet-4-6) | Análise + clusterização |
-| **Imagens** | Claude Vision | Análise visual de fotos |
+| **Frontend** | Next.js + Tailwind | Dashboard interativo — mesmo stack do worldmonitor |
+| **Backend** | Vercel Edge Functions | API routes + processamento — idem worldmonitor |
+| **Banco** | Supabase (PostgreSQL) | Histórico completo + full-text search |
+| **Automação** | n8n self-hosted (Railway) | Pipelines sem limite de operações |
+| **Cache** | Redis via Upstash (free) | Performance — idem worldmonitor |
+| **IA sumário** | Claude API `claude-haiku-4-5` | Barato para volume (~R$ 15/mês) |
+| **IA análise** | Claude API `claude-sonnet-4-6` | Clusterização e insights complexos |
+| **IA imagens** | Claude Vision | Análise visual de materiais e cores |
+| **Auth** | Clerk (free até 10k MAU) | Acesso por time — idem worldmonitor |
 
 ### Fase 3 — Produto Completo
 
 | Camada | Ferramenta | Função |
 |---|---|---|
-| **Desktop** | Tauri 2 (Rust) | App nativo Windows/Mac |
-| **Visualização** | deck.gl ou D3.js | Gráficos de tendências |
-| **Local AI** | Ollama | Modo offline sem API key |
-| **Protobuf** | Protocol Buffers | Contratos de dados tipados |
-| **Auth** | Clerk ou Supabase Auth | Autenticação do time |
+| **Visualização** | D3.js / Recharts | Radar de tendências e gráficos THI |
+| **RSS parsing** | `fast-xml-parser` (Node.js) | Mesmo lib do worldmonitor, sem depender de Make |
+| **Local AI** | Ollama | Modo offline sem API key — idem worldmonitor |
+| **Validação** | Zod | Contratos de dados tipados — idem worldmonitor |
+| **Desktop** | Tauri 2 (Rust) | App nativo opcional — idem worldmonitor |
 
 ---
 
@@ -265,26 +280,28 @@ gantt
 
 ---
 
-## Custo Estimado
+## Custo Estimado (corrigido)
 
 | Fase | Custo mensal | O que está incluso |
 |---|---|---|
-| **MVP (teste)** | R$ 0 | Airtable free + Make free + ChatGPT Plus já assinado |
-| **MVP funcional** | R$ 190/mês | + Softr/Framer básico |
-| **Web App** | R$ 400–600/mês | Next.js/Vercel + Supabase + Claude API + n8n |
-| **Produto completo** | R$ 800–1.200/mês | Stack completa + domínio + infra robusta |
+| **MVP no-code** | ~R$ 60/mês | Make Starter + Claude API haiku + Supabase free + Retool free |
+| **Web App** | ~R$ 200–350/mês | Vercel + Supabase Pro + Claude API + n8n Railway + Clerk |
+| **Produto completo** | ~R$ 500–800/mês | Stack completa + domínio + Redis + monitoramento |
+
+> Comparação: o PowerPoint estimava R$ 190/mês com ferramentas que não se conectam entre si (ChatGPT Plus + Framer). A stack corrigida entrega **automação real pelo mesmo custo** ou menos.
 
 ---
 
 ## Próximos Passos
 
 - [ ] Validar fontes prioritárias e módulos com o time
-- [ ] Criar conta Airtable e estruturar base de dados
-- [ ] Configurar primeiros 4 RSS no Make (ArchDaily, Dezeen, Casa Vogue, Architectural Digest)
-- [ ] Escrever e testar prompt de análise com Claude
-- [ ] Montar painel MVP no Softr ou Notion
+- [ ] Criar conta **Supabase** (não Airtable) e estruturar tabelas
+- [ ] Criar conta **Make Starter** (~R$ 50/mês) e configurar primeiros 4 RSS
+- [ ] Gerar **chave da Claude API** (console.anthropic.com) — modelo haiku
+- [ ] Escrever e testar prompt de análise (resumo + tags + categoria)
+- [ ] Montar painel no **Retool** conectado ao Supabase
 - [ ] Apresentar MVP funcional em 2 semanas
-- [ ] Definir se avança para web app (Fase 2) ou mantém no-code
+- [ ] Definir se avança para web app (Next.js) ou mantém no-code
 
 ---
 
