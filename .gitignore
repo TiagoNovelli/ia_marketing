@@ -1,0 +1,13 @@
+# Apresentações e arquivos binários
+*.pptx
+*.ppt
+*.xlsx
+*.docx
+
+# Ambiente
+.env
+.env.*
+
+# Sistema
+.DS_Store
+Thumbs.db
