@@ -282,13 +282,29 @@ gantt
 
 ## Custo Estimado (corrigido)
 
-| Fase | Custo mensal | O que está incluso |
-|---|---|---|
-| **MVP no-code** | ~R$ 60/mês | Make Starter + Claude API haiku + Supabase free + Retool free |
-| **Web App** | ~R$ 200–350/mês | Vercel + Supabase Pro + Claude API + n8n Railway + Clerk |
-| **Produto completo** | ~R$ 500–800/mês | Stack completa + domínio + Redis + monitoramento |
+O custo é determinístico — não sobe sozinho. Ele só muda se você adicionar fontes, aumentar frequência de coleta ou expandir para mais usuários.
 
-> Comparação: o PowerPoint estimava R$ 190/mês com ferramentas que não se conectam entre si (ChatGPT Plus + Framer). A stack corrigida entrega **automação real pelo mesmo custo** ou menos.
+**MVP: 11 fontes × 5 artigos/dia × 1 coleta/dia × ~5 usuários**
+
+| Item | Custo mensal | Notas |
+|---|---|---|
+| Supabase | R$ 0 | Free tier comporta anos de histórico nesse volume |
+| Retool | R$ 0 | Free até 5 usuários |
+| Claude API haiku | ~R$ 10/mês | ~1.650 artigos/mês a ~$0.002 cada |
+| Make Starter | ~R$ 50/mês | 10.000 ops/mês — usa ~5.000 |
+| **Total MVP** | **~R$ 60/mês** | |
+
+**O que faria o custo subir (e só se você quiser):**
+
+| Decisão | Impacto |
+|---|---|
+| Adicionar mais fontes (Instagram, Houzz...) | +chamadas de API |
+| Coletar a cada hora em vez de 1x/dia | 24× mais ops no Make → plano maior |
+| Expandir para outros times / lojas da rede | Retool pago (~$10/usuário) |
+| Guardar imagens no banco | Supabase Storage pago |
+| Migrar para web app próprio (Next.js) | +Vercel ~R$ 100/mês |
+
+> O worldmonitor parece "grátis" porque o código é open-source (AGPL-3.0) — mas quem hospeda paga Vercel, Redis, APIs e afins. Eles inclusive têm `dodopayments-checkout` no código para cobrar pelo serviço hospedado.
 
 ---
 
