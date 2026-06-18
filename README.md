@@ -32,28 +32,28 @@ flowchart TD
         API["APIs Abertas\nGoogle Trends · TrendHunter"]
     end
 
-    subgraph INGEST["Ingestão (Make / n8n)"]
-        SCHED["Scheduler Diário 06h"]
+    subgraph INGEST["Ingestão (n8n self-hosted)"]
+        SCHED["Scheduler Diário 08h"]
         NORM["Normalização e Deduplicação"]
         FRESH["Monitor de Frescor\nverifica se fonte respondeu"]
     end
 
-    subgraph AI["Processamento IA (Claude / GPT-4)"]
+    subgraph AI["Processamento IA (Groq)"]
         SUM["Resumo Inteligente\ntítulo · insight · oportunidade"]
         TAG["Extração de Entidades\nmaterial · cor · estilo · ambiente"]
         CLUS["Clusterização\nJapandi · Quiet Luxury · Wabi-sabi\nMinimalismo Quente · Curvas Orgânicas"]
-        VIS["Análise Visual de Imagens\nGPT-4 Vision / Claude Vision"]
+        VIS["Análise Visual de Imagens\nGroq Vision llama-3.2-11b"]
         THI["Trend Heat Index\nvelocidade · volume · recorrência"]
     end
 
-    subgraph STORE["Banco de Dados (Airtable → Supabase)"]
+    subgraph STORE["Banco de Dados (Supabase)"]
         ARTS["Artigos Processados"]
         TRENDS["Tendências Identificadas"]
         PRODS["Catálogo Sohome"]
         SCORES["Scores THI por semana"]
     end
 
-    subgraph UI["Interface (Softr MVP → Next.js)"]
+    subgraph UI["Interface (Retool → Next.js)"]
         DASH["Dashboard Semanal"]
         RADAR["Radar de Tendências"]
         MOOD["Moodboards Automáticos"]
@@ -114,7 +114,7 @@ flowchart LR
 | Sinal | Peso | Fonte |
 |---|---|---|
 | Volume de menções na semana | 30% | RSS + Scraping |
-| Variação semana a semana | 25% | Histórico Airtable/Supabase |
+| Variação semana a semana | 25% | Histórico Supabase |
 | Diversidade de fontes | 20% | Metadados de ingestão |
 | Volume de buscas Google | 15% | Google Trends API |
 | Engajamento visual (saves Pinterest) | 10% | Pinterest Trends |
@@ -126,9 +126,9 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant F as Fonte
-    participant M as Make/n8n
-    participant AI as IA (Claude)
-    participant DB as Airtable/Supabase
+    participant M as n8n
+    participant AI as Groq
+    participant DB as Supabase
     participant UI as Painel
     participant T as Time Sohome
 
@@ -214,15 +214,16 @@ mindmap
 
 ---
 
-### Fase 1 — MVP no-code corrigido (~R$ 60–90/mês)
+### Fase 1 — MVP no-code (R$ 0/mês)
 
 | Camada | Ferramenta | Custo | Por quê |
 |---|---|---|---|
 | **Banco de dados** | Supabase (free) | R$ 0 | PostgreSQL real, sem limite de linhas, API REST nativa |
 | **Automação** | n8n self-hosted | R$ 0 | Roda no servidor interno — sem limite de operações |
-| **IA** | Claude API `claude-haiku-4-5` | ~R$ 10/mês | API real para automação; 1.650 artigos/mês custa ~$2 |
+| **IA texto** | Groq free tier (`llama-3.3-70b-versatile`) | R$ 0 | 14.400 req/dia — projeto usa ~55/dia |
+| **IA imagens** | Groq free tier (`llama-3.2-11b-vision-preview`) | R$ 0 | ~100 imagens/dia dentro do free tier |
 | **Interface** | Retool (free até 5 usuários) | R$ 0 | Dashboard dinâmico conectado ao Supabase |
-| **Notificações** | Make + Gmail / Slack | incluso | Digest semanal automático |
+| **Notificações** | n8n + Gmail / Slack | R$ 0 | Digest semanal automático via workflow |
 
 ### Fase 2 — Web App (~R$ 200–350/mês)
 
@@ -235,7 +236,7 @@ mindmap
 | **Cache** | Redis via Upstash (free) | Performance — idem worldmonitor |
 | **IA sumário** | Claude API `claude-haiku-4-5` | Barato para volume (~R$ 15/mês) |
 | **IA análise** | Claude API `claude-sonnet-4-6` | Clusterização e insights complexos |
-| **IA imagens** | Claude Vision | Análise visual de materiais e cores |
+| **IA imagens** | Groq Vision (`llama-3.2-11b-vision-preview`) | Análise visual de materiais e cores |
 | **Auth** | Clerk (free até 10k MAU) | Acesso por time — idem worldmonitor |
 
 ### Fase 3 — Produto Completo
@@ -257,10 +258,10 @@ gantt
     title Roadmap — Sohome Trend Platform
     dateFormat  YYYY-MM-DD
     section Fase 1 · MVP (2 semanas)
-    Setup Airtable + catálogo de produtos    :f1a, 2026-07-01, 3d
-    Conectar 4 fontes RSS no Make            :f1b, 2026-07-04, 4d
-    Prompt IA de análise e resumo            :f1c, 2026-07-08, 3d
-    Painel básico no Softr/Notion            :f1d, 2026-07-11, 3d
+    Setup Supabase + tabelas                 :f1a, 2026-07-01, 3d
+    Instalar n8n + conectar 4 RSS            :f1b, 2026-07-04, 4d
+    Prompt IA no Groq + análise e resumo     :f1c, 2026-07-08, 3d
+    Painel básico no Retool                  :f1d, 2026-07-11, 3d
     Teste com o time e ajustes               :f1e, 2026-07-14, 2d
 
     section Fase 2 · Expansão (1 mês)
@@ -335,7 +336,7 @@ Cada imagem gera ~1.500 tokens (imagem + prompt + resposta JSON).
 | Decisão | Impacto |
 |---|---|
 | Adicionar mais fontes (Instagram, Houzz...) | +chamadas de API |
-| Coletar a cada hora em vez de 1x/dia | 24× mais ops no Make → plano maior |
+| Coletar a cada hora em vez de 1x/dia | 24× mais req/dia no Groq → ainda no free tier |
 | Expandir para outros times / lojas da rede | Retool pago (~$10/usuário) |
 | Guardar imagens no banco | Supabase Storage pago |
 | Migrar para web app próprio (Next.js) | +Vercel ~R$ 100/mês |
@@ -349,7 +350,7 @@ Cada imagem gera ~1.500 tokens (imagem + prompt + resposta JSON).
 - [ ] Validar fontes prioritárias e módulos com o time
 - [ ] Criar conta **Supabase** (não Airtable) e estruturar tabelas
 - [ ] Instalar **n8n** no servidor (`npm install -g n8n`) e configurar primeiros 4 RSS
-- [ ] Gerar **chave da Claude API** (console.anthropic.com) — modelo haiku
+- [ ] Gerar **chave da Groq API** (console.groq.com) — free tier
 - [ ] Escrever e testar prompt de análise (resumo + tags + categoria)
 - [ ] Montar painel no **Retool** conectado ao Supabase
 - [ ] Apresentar MVP funcional em 2 semanas

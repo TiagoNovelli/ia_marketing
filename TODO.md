@@ -1,7 +1,7 @@
 # TODO — Desenvolvimento da Plataforma de Tendências Sohome
 
 Passo a passo de implementação, do zero ao MVP funcional.
-Stack: n8n self-hosted · Supabase · Groq API · Retool
+Stack: n8n self-hosted · Supabase · Groq API (free tier) · Retool · Custo: R$ 0/mês
 
 ---
 
@@ -222,7 +222,7 @@ Criar as tabelas no Supabase (SQL Editor):
 
 ---
 
-## Fase 9 — Expansão de Fontes (Semana 2–3)
+## Fase 8 — Expansão de Fontes (Semana 2–3)
 
 - [ ] Adicionar fontes restantes via RSS:
   - [ ] Architecture Hunter
@@ -234,7 +234,7 @@ Criar as tabelas no Supabase (SQL Editor):
 
 ---
 
-## Fase 10 — Web App (Opcional — Mês 2–3)
+## Fase 9 — Web App (Opcional — Mês 2–3)
 
 - [ ] Inicializar projeto Next.js: `npx create-next-app sohome-trends`
 - [ ] Instalar dependências: `supabase-js`, `groq-sdk`, `tailwindcss`, `recharts`
