@@ -175,7 +175,54 @@ Criar as tabelas no Supabase (SQL Editor):
 
 ---
 
-## Fase 7 — Expansão de Fontes (Semana 2–3)
+## Fase 7 — Pipeline de Imagens (Semana 2)
+
+- [ ] **Tabela `article_images` no Supabase**
+  ```sql
+  create table article_images (
+    id uuid primary key default gen_random_uuid(),
+    article_id uuid references articles(id),
+    url text not null,
+    storage_path text,
+    colors text[],
+    materials text[],
+    style text,
+    room_type text,
+    analyzed boolean default false,
+    created_at timestamptz default now()
+  );
+  ```
+
+- [ ] **Workflow n8n: Image Extractor**
+  - [ ] Nó Schedule Trigger → todo dia às 9h (após AI Processor)
+  - [ ] Nó Supabase → busca artigos das últimas 24h
+  - [ ] Nó XML/HTML Parser → extrai URLs de imagens das tags `<media:content>` e `<enclosure>`
+  - [ ] Nó Supabase Storage → faz download e salva imagem em `/images/{article_id}/`
+  - [ ] Nó Supabase → insere registro em `article_images` com `analyzed = false`
+
+- [ ] **Workflow n8n: Image Analyzer (Groq Vision)**
+  - [ ] Nó Schedule Trigger → todo dia às 9h30
+  - [ ] Nó Supabase → busca imagens com `analyzed = false`
+  - [ ] Nó HTTP Request → Groq API (`llama-3.2-11b-vision-preview`)
+    ```
+    Prompt: Analise esta imagem de arquitetura/design de interiores.
+    Retorne JSON com:
+    - colors: array com até 3 cores dominantes em português (ex: "verde-musgo", "bege")
+    - materials: array com materiais identificados (ex: "mármore", "madeira natural", "aço escovado")
+    - style: estilo predominante (ex: "Japandi", "Minimalismo", "Quiet Luxury", "Industrial")
+    - room_type: tipo de ambiente (ex: "sala de estar", "cozinha", "quarto", "banheiro")
+    ```
+  - [ ] Nó Supabase → atualiza `article_images` com dados extraídos e `analyzed = true`
+  - [ ] Nó Supabase → adiciona `colors` e `materials` nas `tags` do artigo pai
+
+- [ ] **Página Retool: Moodboards**
+  - [ ] Query: imagens agrupadas por `style` ou `trend`
+  - [ ] Componente: grade de imagens estilo Pinterest com filtro por estilo/material/cor
+  - [ ] Componente: painel lateral com cores e materiais mais frequentes da semana
+
+---
+
+## Fase 9 — Expansão de Fontes (Semana 2–3)
 
 - [ ] Adicionar fontes restantes via RSS:
   - [ ] Architecture Hunter
@@ -187,7 +234,7 @@ Criar as tabelas no Supabase (SQL Editor):
 
 ---
 
-## Fase 8 — Web App (Opcional — Mês 2–3)
+## Fase 10 — Web App (Opcional — Mês 2–3)
 
 - [ ] Inicializar projeto Next.js: `npx create-next-app sohome-trends`
 - [ ] Instalar dependências: `supabase-js`, `groq-sdk`, `tailwindcss`, `recharts`
