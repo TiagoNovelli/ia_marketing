@@ -290,9 +290,18 @@ O custo é determinístico — não sobe sozinho. Ele só muda se você adiciona
 |---|---|---|
 | Supabase | R$ 0 | Free tier comporta anos de histórico nesse volume |
 | Retool | R$ 0 | Free até 5 usuários |
-| Claude API haiku | ~R$ 10/mês | ~1.650 artigos/mês a ~$0.002 cada |
+| Groq API (free tier) | R$ 0 | 14.400 req/dia — projeto usa ~55/dia (< 0,4% do limite) |
 | Make Starter | ~R$ 50/mês | 10.000 ops/mês — usa ~5.000 |
-| **Total MVP** | **~R$ 60/mês** | |
+| **Total MVP** | **~R$ 50/mês** | |
+
+**Modelos recomendados no Groq:**
+
+| Modelo | Uso | Qualidade |
+|---|---|---|
+| `llama-3.3-70b-versatile` | Análise, clusterização, THI | ótima |
+| `llama-3.1-8b-instant` | Resumos rápidos em volume | boa |
+
+> **Groq ≠ Ollama.** Groq é cloud (sem instalar nada, free tier generoso). Ollama roda localmente na máquina — útil para modo offline, mas exige hardware dedicado. O worldmonitor suporta ambos; para o MVP da Sohome, Groq é o caminho mais simples.
 
 **O que faria o custo subir (e só se você quiser):**
 
