@@ -206,7 +206,7 @@ mindmap
 | Ferramenta original | Problema | Substituto recomendado |
 |---|---|---|
 | **ChatGPT Plus** (R$ 110/mês) | Interface manual — não conecta a Make nem a nenhuma automação. Para automatizar é preciso a **API**, não o Plus. | **Claude API** (haiku) ~R$ 10/mês |
-| **Make free** | Limite de 1.000 ops/mês. O projeto precisa de ~5.000–8.000 ops/mês (RSS + IA + banco). Estoura em dias. | **Make Starter** (R$ 50/mês) ou **n8n self-hosted** (grátis) |
+| **Make free** | Limite de 1.000 ops/mês. O projeto precisa de ~5.000–8.000 ops/mês (RSS + IA + banco). Estoura em dias. | **n8n self-hosted** no servidor interno (grátis, sem limite) |
 | **Airtable free** | Limite de 1.000 linhas. Em 3 meses de coleta (~5.000 artigos) estoura. | **Supabase free** (PostgreSQL sem limite prático) |
 | **Framer** (R$ 80/mês) | Ferramenta de design estático — não conecta a banco de dados dinamicamente. | **Softr** (conecta nativamente ao Supabase/Airtable) ou **Retool** (free) |
 
@@ -219,7 +219,7 @@ mindmap
 | Camada | Ferramenta | Custo | Por quê |
 |---|---|---|---|
 | **Banco de dados** | Supabase (free) | R$ 0 | PostgreSQL real, sem limite de linhas, API REST nativa |
-| **Automação** | Make Starter | ~R$ 50/mês | 10.000 ops/mês — comporta o projeto com folga |
+| **Automação** | n8n self-hosted | R$ 0 | Roda no servidor interno — sem limite de operações |
 | **IA** | Claude API `claude-haiku-4-5` | ~R$ 10/mês | API real para automação; 1.650 artigos/mês custa ~$2 |
 | **Interface** | Retool (free até 5 usuários) | R$ 0 | Dashboard dinâmico conectado ao Supabase |
 | **Notificações** | Make + Gmail / Slack | incluso | Digest semanal automático |
@@ -291,8 +291,16 @@ O custo é determinístico — não sobe sozinho. Ele só muda se você adiciona
 | Supabase | R$ 0 | Free tier comporta anos de histórico nesse volume |
 | Retool | R$ 0 | Free até 5 usuários |
 | Groq API (free tier) | R$ 0 | 14.400 req/dia — projeto usa ~55/dia (< 0,4% do limite) |
-| Make Starter | ~R$ 50/mês | 10.000 ops/mês — usa ~5.000 |
-| **Total MVP** | **~R$ 50/mês** | |
+| n8n self-hosted | R$ 0 | Roda no servidor interno da Sohome — sem limite de operações |
+| **Total MVP** | **R$ 0/mês** | |
+
+> **Requisito do n8n self-hosted:** o servidor precisa estar ligado no horário da coleta. Agendar para horário comercial (ex: 8h) resolve se a máquina não fica ligada 24h.
+>
+> ```bash
+> npm install -g n8n
+> n8n start
+> # acessa em http://localhost:5678
+> ```
 
 **Modelos recomendados no Groq:**
 
@@ -321,7 +329,7 @@ O custo é determinístico — não sobe sozinho. Ele só muda se você adiciona
 
 - [ ] Validar fontes prioritárias e módulos com o time
 - [ ] Criar conta **Supabase** (não Airtable) e estruturar tabelas
-- [ ] Criar conta **Make Starter** (~R$ 50/mês) e configurar primeiros 4 RSS
+- [ ] Instalar **n8n** no servidor (`npm install -g n8n`) e configurar primeiros 4 RSS
 - [ ] Gerar **chave da Claude API** (console.anthropic.com) — modelo haiku
 - [ ] Escrever e testar prompt de análise (resumo + tags + categoria)
 - [ ] Montar painel no **Retool** conectado ao Supabase
